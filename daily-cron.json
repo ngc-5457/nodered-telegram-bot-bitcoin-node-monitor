@@ -1,0 +1,851 @@
+[
+    {
+        "id": "90e5dcf29ffa9e6d",
+        "type": "tab",
+        "label": "Cron mattutino nodo",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "91f739b16de6a98a",
+        "type": "group",
+        "z": "90e5dcf29ffa9e6d",
+        "style": {
+            "stroke": "#999999",
+            "stroke-opacity": "1",
+            "fill": "none",
+            "fill-opacity": "1",
+            "label": true,
+            "label-position": "nw",
+            "color": "#a4a4a4"
+        },
+        "nodes": [
+            "8f61f4b6eb117105",
+            "2efda17124cbdd06",
+            "a24a7485aa9c1351",
+            "f7c50d8ba824219d",
+            "8c11dcc0e9a5320e",
+            "7aaed46701a7acb6",
+            "95b154c671f456ea",
+            "fcf268336e907bdf",
+            "0607e8507c5b2765",
+            "e977c0a794a6ed25",
+            "681753188a52015e",
+            "a8afd1be656815b9",
+            "95d81ad382ad4bf1",
+            "65b1144ea01b3b97",
+            "5d25a83de5bbeac0",
+            "fa594f6dade4bd52",
+            "890366e2db18fb7f",
+            "8ba3abcac2e27b83"
+        ],
+        "x": 374,
+        "y": 79,
+        "w": 572,
+        "h": 1162
+    },
+    {
+        "id": "4f81321c349686e2",
+        "type": "group",
+        "z": "90e5dcf29ffa9e6d",
+        "style": {
+            "stroke": "#999999",
+            "stroke-opacity": "1",
+            "fill": "none",
+            "fill-opacity": "1",
+            "label": true,
+            "label-position": "nw",
+            "color": "#a4a4a4"
+        },
+        "nodes": [
+            "0cce8f6f6edcfb54",
+            "b06b1263fcf59be6",
+            "204d3e95e169a40c",
+            "10064990c5d15261",
+            "2d96372071ee9545",
+            "a746ef41cab011ba",
+            "112838489e0fb16c",
+            "423184c5d88c4fb2",
+            "160491c66b12c04f",
+            "3c960574522c760a",
+            "a41e53a52bfae651",
+            "862af598855f6c2b"
+        ],
+        "x": 1134,
+        "y": 79,
+        "w": 652,
+        "h": 762
+    },
+    {
+        "id": "c31eb0fdb1cf6d2d",
+        "type": "inject",
+        "z": "90e5dcf29ffa9e6d",
+        "name": "Cron alle 08:00",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "00 08 * * *",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "schedule",
+        "payload": "trigger",
+        "payloadType": "str",
+        "x": 150,
+        "y": 600,
+        "wires": [
+            [
+                "8f61f4b6eb117105"
+            ]
+        ]
+    },
+    {
+        "id": "8f61f4b6eb117105",
+        "type": "exec",
+        "z": "90e5dcf29ffa9e6d",
+        "g": "91f739b16de6a98a",
+        "command": "ssh -i /percorso/della/tua/chiave_ssh -o ConnectTimeout=5 UTENTE@INDIRIZZO_IP \\ \"vmstat 1 2 | tail -1 | awk '{print 100 - \\$15}'\"",
+        "addpay": "",
+        "append": "",
+        "useSpawn": "false",
+        "timer": "",
+        "winHide": false,
+        "oldrc": false,
+        "name": "CPU usage Odroid",
+        "x": 490,
+        "y": 160,
+        "wires": [
+            [
+                "2efda17124cbdd06",
+                "95d81ad382ad4bf1"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "2efda17124cbdd06",
+        "type": "debug",
+        "z": "90e5dcf29ffa9e6d",
+        "g": "91f739b16de6a98a",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 840,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "a24a7485aa9c1351",
+        "type": "exec",
+        "z": "90e5dcf29ffa9e6d",
+        "g": "91f739b16de6a98a",
+        "command": "ssh -i /percorso/della/tua/chiave_ssh -o ConnectTimeout=5 UTENTE@INDIRIZZO_IP \"free -m | awk '/Mem:/ {printf(\\\"%.1f\\\", 100*\\$3/\\$2)}'\"",
+        "addpay": "",
+        "append": "",
+        "useSpawn": "false",
+        "timer": "",
+        "winHide": false,
+        "oldrc": false,
+        "name": "RAM usage Odroid",
+        "x": 490,
+        "y": 360,
+        "wires": [
+            [
+                "f7c50d8ba824219d",
+                "65b1144ea01b3b97"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "f7c50d8ba824219d",
+        "type": "debug",
+        "z": "90e5dcf29ffa9e6d",
+        "g": "91f739b16de6a98a",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 840,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "8c11dcc0e9a5320e",
+        "type": "exec",
+        "z": "90e5dcf29ffa9e6d",
+        "g": "91f739b16de6a98a",
+        "command": "ssh -i /percorso/della/tua/chiave_ssh -o ConnectTimeout=5 UTENTE@INDIRIZZO_IP \"cat /sys/class/thermal/thermal_zone0/temp | awk '{print \\$1/1000}'\"",
+        "addpay": "",
+        "append": "",
+        "useSpawn": "false",
+        "timer": "",
+        "winHide": false,
+        "oldrc": false,
+        "name": "CPU temperature Odroid",
+        "x": 510,
+        "y": 560,
+        "wires": [
+            [
+                "7aaed46701a7acb6",
+                "5d25a83de5bbeac0"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "7aaed46701a7acb6",
+        "type": "debug",
+        "z": "90e5dcf29ffa9e6d",
+        "g": "91f739b16de6a98a",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 840,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "95b154c671f456ea",
+        "type": "exec",
+        "z": "90e5dcf29ffa9e6d",
+        "g": "91f739b16de6a98a",
+        "command": "ssh -i /percorso/della/tua/chiave_ssh -o ConnectTimeout=5 UTENTE@INDIRIZZO_IP \"df -h / | awk 'NR==2 {gsub(\\\"%\\\",\\\"\\\",\\$5); print \\$5}'\"",
+        "addpay": "",
+        "append": "",
+        "useSpawn": "false",
+        "timer": "",
+        "winHide": false,
+        "oldrc": false,
+        "name": "Disk usage Odroid",
+        "x": 490,
+        "y": 760,
+        "wires": [
+            [
+                "fcf268336e907bdf",
+                "fa594f6dade4bd52"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "fcf268336e907bdf",
+        "type": "debug",
+        "z": "90e5dcf29ffa9e6d",
+        "g": "91f739b16de6a98a",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 840,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "0607e8507c5b2765",
+        "type": "exec",
+        "z": "90e5dcf29ffa9e6d",
+        "g": "91f739b16de6a98a",
+        "command": "ssh -i /percorso/della/tua/chiave_ssh -o ConnectTimeout=5 UTENTE@INDIRIZZO_IP \"pgrep -x bitcoind > /dev/null && echo RUNNING || echo STOPPED\"",
+        "addpay": "",
+        "append": "",
+        "useSpawn": "false",
+        "timer": "",
+        "winHide": false,
+        "oldrc": false,
+        "name": "Bitcoin core status",
+        "x": 490,
+        "y": 960,
+        "wires": [
+            [
+                "e977c0a794a6ed25",
+                "890366e2db18fb7f"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "e977c0a794a6ed25",
+        "type": "debug",
+        "z": "90e5dcf29ffa9e6d",
+        "g": "91f739b16de6a98a",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 840,
+        "y": 920,
+        "wires": []
+    },
+    {
+        "id": "681753188a52015e",
+        "type": "exec",
+        "z": "90e5dcf29ffa9e6d",
+        "g": "91f739b16de6a98a",
+        "command": "ssh -i /percorso/della/tua/chiave_ssh -o ConnectTimeout=5 UTENTE@INDIRIZZO_IP \"pgrep -x electrs > /dev/null && echo RUNNING || echo STOPPED\"",
+        "addpay": "",
+        "append": "",
+        "useSpawn": "false",
+        "timer": "",
+        "winHide": false,
+        "oldrc": false,
+        "name": "Electrs status",
+        "x": 480,
+        "y": 1160,
+        "wires": [
+            [
+                "a8afd1be656815b9",
+                "8ba3abcac2e27b83"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "a8afd1be656815b9",
+        "type": "debug",
+        "z": "90e5dcf29ffa9e6d",
+        "g": "91f739b16de6a98a",
+        "name": "debug 6",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 840,
+        "y": 1120,
+        "wires": []
+    },
+    {
+        "id": "0cce8f6f6edcfb54",
+        "type": "exec",
+        "z": "90e5dcf29ffa9e6d",
+        "g": "4f81321c349686e2",
+        "command": "ssh -i /percorso/della/tua/chiave_ssh -o ConnectTimeout=5 -o StrictHostKeyChecking=no UTENTE@INDIRIZZO_IP \"sudo /usr/local/bin/bitcoin-cli getblockcount\"",
+        "addpay": "",
+        "append": "",
+        "useSpawn": "false",
+        "timer": "",
+        "winHide": false,
+        "oldrc": false,
+        "name": "Altezza blocco",
+        "x": 1240,
+        "y": 160,
+        "wires": [
+            [
+                "b06b1263fcf59be6",
+                "160491c66b12c04f"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "b06b1263fcf59be6",
+        "type": "debug",
+        "z": "90e5dcf29ffa9e6d",
+        "g": "4f81321c349686e2",
+        "name": "debug 7",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1660,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "204d3e95e169a40c",
+        "type": "exec",
+        "z": "90e5dcf29ffa9e6d",
+        "g": "4f81321c349686e2",
+        "command": "ssh -i /percorso/della/tua/chiave_ssh -o ConnectTimeout=5 -o StrictHostKeyChecking=no UTENTE@INDIRIZZO_IP 'sudo bitcoin-cli getblockcount | awk \"{print 1050000 - \\$1}\"'",
+        "addpay": "",
+        "append": "",
+        "useSpawn": "false",
+        "timer": "",
+        "winHide": false,
+        "oldrc": false,
+        "name": "Blocchi al prossimo halving",
+        "x": 1280,
+        "y": 360,
+        "wires": [
+            [
+                "10064990c5d15261",
+                "3c960574522c760a"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "10064990c5d15261",
+        "type": "debug",
+        "z": "90e5dcf29ffa9e6d",
+        "g": "4f81321c349686e2",
+        "name": "debug 8",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1660,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "2d96372071ee9545",
+        "type": "exec",
+        "z": "90e5dcf29ffa9e6d",
+        "g": "4f81321c349686e2",
+        "command": "ssh -i /percorso/della/tua/chiave_ssh -o ConnectTimeout=5 -o StrictHostKeyChecking=no UTENTE@INDIRIZZO_IP \"sudo bitcoin-cli getblockcount | { read c; mancanti=\\$((1050000 - c)); echo \\$((mancanti / 144)); }\"",
+        "addpay": "",
+        "append": "",
+        "useSpawn": "false",
+        "timer": "",
+        "winHide": false,
+        "oldrc": false,
+        "name": "Giorni stimati al prossimo halving",
+        "x": 1300,
+        "y": 560,
+        "wires": [
+            [
+                "a746ef41cab011ba",
+                "a41e53a52bfae651"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "a746ef41cab011ba",
+        "type": "debug",
+        "z": "90e5dcf29ffa9e6d",
+        "g": "4f81321c349686e2",
+        "name": "debug 9",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1660,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "112838489e0fb16c",
+        "type": "debug",
+        "z": "90e5dcf29ffa9e6d",
+        "g": "4f81321c349686e2",
+        "name": "debug 10",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1660,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "423184c5d88c4fb2",
+        "type": "function",
+        "z": "90e5dcf29ffa9e6d",
+        "g": "4f81321c349686e2",
+        "name": "Data stimata halving",
+        "func": "// msg.payload contiene i giorni mancanti (es. 910.5)\nlet giorni = parseFloat(msg.payload);\n\n// Calcola la data stimata\nlet now = new Date();\nlet future = new Date(now.getTime() + giorni * 24 * 60 * 60 * 1000);\n\n// Formatta la data in formato DD-MM-YYYY\nlet yyyy = future.getFullYear();\nlet mm = String(future.getMonth() + 1).padStart(2, '0');\nlet dd = String(future.getDate()).padStart(2, '0');\nlet data = `${dd}-${mm}-${yyyy}`;\n\n// Crea la data finale\nmsg.payload = `${data}`;\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1260,
+        "y": 760,
+        "wires": [
+            [
+                "112838489e0fb16c",
+                "862af598855f6c2b"
+            ]
+        ]
+    },
+    {
+        "id": "95d81ad382ad4bf1",
+        "type": "function",
+        "z": "90e5dcf29ffa9e6d",
+        "g": "91f739b16de6a98a",
+        "name": "Variabile CPU",
+        "func": "flow.set(\"cpu\", msg.payload);\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 200,
+        "wires": [
+            [
+                "a24a7485aa9c1351"
+            ]
+        ]
+    },
+    {
+        "id": "20f6a31ffa369e37",
+        "type": "debug",
+        "z": "90e5dcf29ffa9e6d",
+        "name": "debug 12",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2780,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "86a1f29f27b3d6de",
+        "type": "function",
+        "z": "90e5dcf29ffa9e6d",
+        "name": "Messaggio",
+        "func": "function clean(value) {\n    if (value === undefined || value === null) return \"n/d\";\n    return String(value).trim().replace(/\\n/g, \"\");\n}\n\nlet cpu = clean(flow.get(\"cpu\"));\nlet ram = clean(flow.get(\"ram\"));\nlet cpuTemperature = clean(flow.get(\"cpu_temperature\"));\nlet diskUsage = clean(flow.get(\"disk_usage\"));\nlet bitcoindStatus = clean(flow.get(\"bitcoind_status\"));\nlet electrsStatus = clean(flow.get(\"electrs_status\"));\nlet altezzaBlocco = clean(flow.get(\"altezza_blocco\"));\nlet blocchiMancanti = clean(flow.get(\"blocchi_mancanti\"));\nlet giorniMancanti = clean(flow.get(\"giorni_mancanti\"));\nlet dataHalving = clean(flow.get(\"data_halving\"));\nlet feeHigh = clean(flow.get(\"fee_high\"));\nlet feeMid = clean(flow.get(\"fee_mid\"));\nlet feeLow = clean(flow.get(\"fee_low\"));\n\nmsg.payload = {\n    chatId: 123456789,   // <-- INSERISCI QUI IL TUO CHAT ID\n    type: 'message',\n    content:\n`STATO DI SALUTE DEL NODO\n──────────────────────\n- Carico CPU: ${cpu}%\n- Temperatura CPU: ${cpuTemperature}°C\n- RAM: ${ram}%\n- Utilizzo disco: ${diskUsage}%\n- Stato Bitcoin Core: ${bitcoindStatus}\n- Stato Electrs: ${electrsStatus}\n\nSTATO BLOCKCHAIN\n──────────────────────\n- Siamo al blocco: ${altezzaBlocco}\n- Blocchi al prossimo halving: ${blocchiMancanti} blocchi\n- Giorni stimati al prossimo halving: ${giorniMancanti} giorni\n- Data stimata prossimo halving: ${dataHalving}\n\nFEE ATTUALI\n──────────────────────\n- Alta (~1 blocco): ${feeHigh} sat/vB\n- Media (~3 blocchi): ${feeMid} sat/vB\n- Bassa (~6 blocchi): ${feeLow} sat/vB\n`};\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2490,
+        "y": 140,
+        "wires": [
+            [
+                "20f6a31ffa369e37",
+                "a1b3e16187a2a527"
+            ]
+        ]
+    },
+    {
+        "id": "65b1144ea01b3b97",
+        "type": "function",
+        "z": "90e5dcf29ffa9e6d",
+        "g": "91f739b16de6a98a",
+        "name": "Variabile RAM",
+        "func": "flow.set(\"ram\", msg.payload);\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 400,
+        "wires": [
+            [
+                "8c11dcc0e9a5320e"
+            ]
+        ]
+    },
+    {
+        "id": "5d25a83de5bbeac0",
+        "type": "function",
+        "z": "90e5dcf29ffa9e6d",
+        "g": "91f739b16de6a98a",
+        "name": "Variabile CPU temperature",
+        "func": "flow.set(\"cpu_temperature\", msg.payload);\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 780,
+        "y": 600,
+        "wires": [
+            [
+                "95b154c671f456ea"
+            ]
+        ]
+    },
+    {
+        "id": "fa594f6dade4bd52",
+        "type": "function",
+        "z": "90e5dcf29ffa9e6d",
+        "g": "91f739b16de6a98a",
+        "name": "Variabile disk usage",
+        "func": "flow.set(\"disk_usage\", msg.payload);\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 800,
+        "y": 800,
+        "wires": [
+            [
+                "0607e8507c5b2765"
+            ]
+        ]
+    },
+    {
+        "id": "890366e2db18fb7f",
+        "type": "function",
+        "z": "90e5dcf29ffa9e6d",
+        "g": "91f739b16de6a98a",
+        "name": "Variabile bitcoind status",
+        "func": "flow.set(\"bitcoind_status\", msg.payload);\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 790,
+        "y": 1000,
+        "wires": [
+            [
+                "681753188a52015e"
+            ]
+        ]
+    },
+    {
+        "id": "8ba3abcac2e27b83",
+        "type": "function",
+        "z": "90e5dcf29ffa9e6d",
+        "g": "91f739b16de6a98a",
+        "name": "Variabile electrs status",
+        "func": "flow.set(\"electrs_status\", msg.payload);\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 800,
+        "y": 1200,
+        "wires": [
+            [
+                "0cce8f6f6edcfb54"
+            ]
+        ]
+    },
+    {
+        "id": "160491c66b12c04f",
+        "type": "function",
+        "z": "90e5dcf29ffa9e6d",
+        "g": "4f81321c349686e2",
+        "name": "Variabile altezza",
+        "func": "flow.set(\"altezza_blocco\", msg.payload);\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1640,
+        "y": 200,
+        "wires": [
+            [
+                "204d3e95e169a40c"
+            ]
+        ]
+    },
+    {
+        "id": "3c960574522c760a",
+        "type": "function",
+        "z": "90e5dcf29ffa9e6d",
+        "g": "4f81321c349686e2",
+        "name": "Variabile blocchi mancanti",
+        "func": "flow.set(\"blocchi_mancanti\", msg.payload);\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1610,
+        "y": 400,
+        "wires": [
+            [
+                "2d96372071ee9545"
+            ]
+        ]
+    },
+    {
+        "id": "a41e53a52bfae651",
+        "type": "function",
+        "z": "90e5dcf29ffa9e6d",
+        "g": "4f81321c349686e2",
+        "name": "Variabile giorni",
+        "func": "flow.set(\"giorni_mancanti\", msg.payload);\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1640,
+        "y": 600,
+        "wires": [
+            [
+                "423184c5d88c4fb2"
+            ]
+        ]
+    },
+    {
+        "id": "862af598855f6c2b",
+        "type": "function",
+        "z": "90e5dcf29ffa9e6d",
+        "g": "4f81321c349686e2",
+        "name": "Variabile data halving",
+        "func": "flow.set(\"data_halving\", msg.payload);\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1660,
+        "y": 800,
+        "wires": [
+            [
+                "f8b7923b260a619f"
+            ]
+        ]
+    },
+    {
+        "id": "a1b3e16187a2a527",
+        "type": "telegram sender",
+        "z": "90e5dcf29ffa9e6d",
+        "name": "BitcoinBot",
+        "bot": "68a62e804008a3f1",
+        "x": 2560,
+        "y": 280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f8b7923b260a619f",
+        "type": "exec",
+        "z": "90e5dcf29ffa9e6d",
+        "command": "ssh -i /percorso/della/tua/chiave_ssh -o ConnectTimeout=5 -o StrictHostKeyChecking=no UTENTE@INDIRIZZO_IP \"sudo /usr/local/bin/bitcoin-cli estimatesmartfee 1; echo '---'; sudo /usr/local/bin/bitcoin-cli estimatesmartfee 3; echo '---'; sudo /usr/local/bin/bitcoin-cli estimatesmartfee 6\"",
+        "addpay": "",
+        "append": "",
+        "useSpawn": "false",
+        "timer": "",
+        "winHide": false,
+        "oldrc": false,
+        "name": "Estimate smart fee",
+        "x": 1910,
+        "y": 180,
+        "wires": [
+            [
+                "ea3d40606a1458c1",
+                "3e2e12ff8bc869a3"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "ea3d40606a1458c1",
+        "type": "debug",
+        "z": "90e5dcf29ffa9e6d",
+        "name": "debug 28",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2100,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "3e2e12ff8bc869a3",
+        "type": "function",
+        "z": "90e5dcf29ffa9e6d",
+        "name": "Messaggio",
+        "func": "// separa i tre JSON\nlet parts = msg.payload.split('---').map(p => p.trim()).filter(p => p);\n\nlet fees = { high: \"n/d\", mid: \"n/d\", low: \"n/d\" };\n\ntry {\n    if (parts[0]) {\n        let f1 = JSON.parse(parts[0]);\n        if (f1.feerate) fees.high = (f1.feerate * 1e8 / 1000).toFixed(1); // sat/vB\n    }\n    if (parts[1]) {\n        let f3 = JSON.parse(parts[1]);\n        if (f3.feerate) fees.mid = (f3.feerate * 1e8 / 1000).toFixed(1);\n    }\n    if (parts[2]) {\n        let f6 = JSON.parse(parts[2]);\n        if (f6.feerate) fees.low = (f6.feerate * 1e8 / 1000).toFixed(1);\n    }\n} catch (err) {\n    node.warn(\"Errore nel parsing delle fee: \" + err.message);\n}\n\n// salva in variabili di flusso\nflow.set(\"fee_high\", fees.high);\nflow.set(\"fee_mid\", fees.mid);\nflow.set(\"fee_low\", fees.low);\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2110,
+        "y": 220,
+        "wires": [
+            [
+                "86a1f29f27b3d6de"
+            ]
+        ]
+    },
+    {
+        "id": "68a62e804008a3f1",
+        "type": "telegram bot",
+        "botname": "NodoBitcoin bot",
+        "usernames": "[]",
+        "chatids": "[]"
+    },
+    {
+        "id": "55b1ebc5f6a95c75",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-telegrambot-plus": "1.10.0"
+        }
+    }
+]
