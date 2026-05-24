@@ -2,6 +2,8 @@
 
 Un flusso Node-RED che monitora quotidianamente lo stato di salute di un nodo Bitcoin (Bitcoin Core + Electrs) su un server remoto (es. Odroid, Raspberry Pi) e invia un report riassuntivo tramite Telegram.
 
+**Architettura:** Il progetto è pensato per una configurazione in cui **Node-RED e il nodo Bitcoin girano su due macchine fisiche o virtuali diverse** ma collegate alla stessa rete locale (LAN). La comunicazione tra le due macchine avviene in modo sicuro tramite SSH.
+
 ## 🚀 Funzionalità
 
 Il flusso si attiva in automatico ogni mattina alle 08:00 (tramite un nodo cron) e raccoglie i seguenti dati tramite connessione SSH:
@@ -14,7 +16,7 @@ Il flusso si attiva in automatico ogni mattina alle 08:00 (tramite un nodo cron)
 ## 🛠️ Prerequisiti
 
 Per utilizzare questo flusso, hai bisogno di:
-1. **Node-RED** installato.
+1. **Due macchine in rete locale:** Una con **Node-RED** installato e un'altra che fa da **Nodo Bitcoin** (es. un Odroid o Raspberry Pi).
 2. Il modulo aggiuntivo **`node-red-contrib-telegrambot-plus`** installato nel tuo ambiente Node-RED.
 3. Accesso **SSH basato su chiavi asimmetriche** (senza password) dal server Node-RED al nodo Bitcoin.
 4. Un **Bot Telegram** attivo e il tuo **Chat ID** per ricevere i messaggi.
